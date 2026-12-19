@@ -1,0 +1,53 @@
+{
+  "name": "@farryq/modeldiff",
+  "version": "0.1.0",
+  "description": "Zero-dependency LLM model upgrade & output regression comparator — diff baseline vs candidate JSONL runs for pass-rate delta, latency (P50/P95), token/cost deltas, JSON validity & regressed prompt IDs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "farryq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farryq/modeldiff.git"
+  },
+  "homepage": "https://github.com/farryq/modeldiff#readme",
+  "bugs": {
+    "url": "https://github.com/farryq/modeldiff/issues"
+  },
+  "keywords": [
+    "llm",
+    "model-comparison",
+    "regression-testing",
+    "evals",
+    "benchmarks",
+    "ai-agents",
+    "openai",
+    "anthropic",
+    "ci",
+    "cli"
+  ],
+  "bin": {
+    "modeldiff": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.4"
+  }
+}
