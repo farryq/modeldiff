@@ -16,6 +16,17 @@ npx @farryq/modeldiff baseline.jsonl candidate.jsonl --max-regressions 0 --ci --
 npx @farryq/modeldiff --demo
 ```
 
+## GitHub Actions
+
+```yaml
+- uses: farryq/modeldiff@v0.4.0
+  with:
+    baseline: baseline.jsonl
+    candidate: candidate.jsonl
+    max-regressions: "0"
+    markdown-summary: "true"
+```
+
 ## License
 
 MIT © farryq

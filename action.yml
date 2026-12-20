@@ -1,0 +1,33 @@
+name: "modeldiff LLM Regression Gate"
+description: "Compare baseline vs candidate LLM JSONL eval runs for pass-rate, latency P95, JSON validity & cost regressions in CI."
+author: "farryq"
+branding:
+  icon: "bar-chart-2"
+  color: "blue"
+inputs:
+  baseline:
+    description: "Path to baseline JSONL file"
+    required: true
+  candidate:
+    description: "Path to candidate JSONL file"
+    required: true
+  max-regressions:
+    description: "Maximum allowed regressed prompt IDs"
+    required: false
+    default: "0"
+  markdown-summary:
+    description: "Append Markdown comparison table to GITHUB_STEP_SUMMARY"
+    required: false
+    default: "true"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - shell: bash
+      run: |
+        if [ "${{ inputs.markdown-summary }}" = "true" ]; then
+          npx -y @farryq/modeldiff@0.4.0 "${{ inputs.baseline }}" "${{ inputs.candidate }}" --markdown >> "$GITHUB_STEP_SUMMARY"
+        fi
+        npx -y @farryq/modeldiff@0.4.0 "${{ inputs.baseline }}" "${{ inputs.candidate }}" --max-regressions "${{ inputs.max-regressions }}" --ci
